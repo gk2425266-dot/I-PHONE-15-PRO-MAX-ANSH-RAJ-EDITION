@@ -1,0 +1,8 @@
+{
+  "name": "iOS Sim by ANSH RAJ",
+  "description": "A fully functional iOS-style mobile simulator featuring pre-installed games like Free Fire and Minecraft, an AI assistant powered by Gemini, and a custom UI designed by ANSH RAJ.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
