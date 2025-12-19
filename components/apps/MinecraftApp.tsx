@@ -32,7 +32,6 @@ const MinecraftApp: React.FC<MinecraftAppProps> = ({ onClose }) => {
   const [selectedBlock, setSelectedBlock] = useState<BlockType>('grass');
   const [isBreaking, setIsBreaking] = useState(false);
 
-  // Initialize or load world
   useEffect(() => {
     const savedWorld = localStorage.getItem('minecraft_world');
     if (savedWorld) {
@@ -69,11 +68,11 @@ const MinecraftApp: React.FC<MinecraftAppProps> = ({ onClose }) => {
   }, []);
 
   const handleBlockAction = (x: number, y: number) => {
-    const newWorld = [...world.map(row => [...row])];
+    const newWorld = world.map(row => [...row]);
     if (isBreaking) {
       newWorld[y][x] = 'air';
     } else {
-      if (newWorld[y][x] === 'air' || isBreaking) {
+      if (newWorld[y][x] === 'air') {
         newWorld[y][x] = selectedBlock;
       }
     }
@@ -128,7 +127,6 @@ const MinecraftApp: React.FC<MinecraftAppProps> = ({ onClose }) => {
 
   return (
     <div className="w-full h-full bg-[#87ceeb] animate-ios-zoom relative flex flex-col select-none overflow-hidden">
-      {/* HUD Top */}
       <div className="absolute top-12 left-0 right-0 z-20 px-4 flex justify-between items-center pointer-events-none">
         <div className="flex space-x-1">
           {[1, 2, 3, 4, 5].map(i => <span key={i} className="text-red-500 text-lg drop-shadow-md">❤️</span>)}
@@ -141,7 +139,6 @@ const MinecraftApp: React.FC<MinecraftAppProps> = ({ onClose }) => {
         </button>
       </div>
 
-      {/* World Grid */}
       <div className="flex-1 grid grid-cols-10 grid-rows-14 gap-px bg-white/5">
         {world.map((row, y) => 
           row.map((type, x) => (
@@ -156,7 +153,6 @@ const MinecraftApp: React.FC<MinecraftAppProps> = ({ onClose }) => {
         )}
       </div>
 
-      {/* Toolbar */}
       <div className="h-32 bg-[#3c3c3c] border-t-4 border-black flex flex-col items-center justify-center px-4 space-y-4 pb-4">
         <div className="flex space-x-2 bg-black/40 p-1 rounded-lg">
           <button 
@@ -185,7 +181,6 @@ const MinecraftApp: React.FC<MinecraftAppProps> = ({ onClose }) => {
           ))}
         </div>
       </div>
-
       <style>{`
         @keyframes loading {
           0% { width: 0%; }

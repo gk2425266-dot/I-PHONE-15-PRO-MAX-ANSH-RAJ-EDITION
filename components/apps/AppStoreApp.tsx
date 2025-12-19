@@ -19,13 +19,11 @@ const AppStoreApp: React.FC<AppStoreAppProps> = ({ onClose, onDownloadState }) =
       onDownloadState({ activity: 'download', title: name });
     }
 
-    // Increased speed of download simulation
     const interval = setInterval(() => {
       setDownloading(prev => {
         const newProgress = prev[id] + 5;
         if (newProgress >= 100) {
           clearInterval(interval);
-          // Auto-clear island after download
           setTimeout(() => {
             if (onDownloadState) onDownloadState({ activity: 'none' });
           }, 1000);
